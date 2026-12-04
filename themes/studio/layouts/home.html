@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ site.Title }}</h1>
+{{ with site.RegularPages.ByDate.Reverse }}
+<ul class="post-list">
+  {{ range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>还没有文章。</p>
+{{ end }}
+{{ end }}

@@ -1,22 +1,61 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="color-scheme" content="light dark" />
-    <title>My App</title>
-    <style>
-      :root { color-scheme: light dark }
-      body { margin: 0; padding: 32px; font: 15px/1.5 system-ui, sans-serif; color: #1f1d26; background: #f6f5fa }
-      h1 { margin: 0 0 8px; font-size: 22px }
-      @media (prefers-color-scheme: dark) {
-        body { color: #e8e6f0; background: #1f1d26 }
-      }
-    </style>
-  </head>
-  <body>
-    <h1>My App</h1>
-    <p data-i18n="intro"></p>
-    <p id="status"></p>
-    <script type="module" src="./src/main.js"></script>
-  </body>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hugo</title>
+  <link rel="stylesheet" href="/workbench.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <a class="brand" href="/" aria-label="Hugo 首页"><span>H</span> Hugo</a>
+    <div class="toolbar-actions">
+      <a id="output-link" class="button" hidden>打开构建结果</a>
+      <button id="build" class="primary" type="button" disabled>构建网站</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="library" aria-label="站点与文章">
+      <div class="section-heading"><h2>站点</h2><button id="show-new-site" type="button" class="icon-button" aria-label="新建站点">＋</button></div>
+      <form id="site-form" hidden>
+        <label for="site-name">站点名称</label>
+        <input id="site-name" name="name" maxlength="100" required />
+        <label for="theme">主题</label>
+        <select id="theme" name="theme"><option value="paper">Paper</option><option value="journal">Journal</option></select>
+        <div class="form-actions"><button id="cancel-site" type="button">取消</button><button class="primary" type="submit">创建站点</button></div>
+      </form>
+      <nav id="sites" class="list" aria-label="站点列表"></nav>
+      <div class="section-heading posts-heading"><h2>文章</h2><button id="show-new-post" type="button" class="icon-button" aria-label="新建文章" disabled>＋</button></div>
+      <form id="post-form" hidden>
+        <label for="post-name">文章标题</label>
+        <input id="post-name" name="title" maxlength="120" required />
+        <div class="form-actions"><button id="cancel-post" type="button">取消</button><button class="primary" type="submit">创建文章</button></div>
+      </form>
+      <nav id="posts" class="list" aria-label="文章列表"></nav>
+    </aside>
+    <main class="work-area">
+      <div id="feedback" role="status" aria-live="polite"></div>
+      <div id="empty" class="empty">
+        <h1>创建一个 Hugo 站点</h1>
+        <p>选好主题，就可以开始写 Markdown。</p>
+        <button id="start-site" class="primary" type="button">新建站点</button>
+      </div>
+      <div id="panes" hidden>
+        <section class="editor-pane" aria-label="文章编辑器">
+          <header class="pane-heading">
+            <div class="heading-text"><p id="site-label" class="secondary"></p><h1 id="post-title">选择文章</h1></div>
+            <button id="save" class="primary" type="button" disabled>保存</button>
+          </header>
+          <p id="empty-post" class="empty-post">从左侧新建文章或选择已有文章。</p>
+          <textarea id="markdown" aria-label="Markdown 正文" placeholder="开始编写 Markdown…" spellcheck="false" hidden></textarea>
+        </section>
+        <section class="preview-pane" aria-label="Hugo 预览">
+          <header class="pane-heading"><h2>实时预览</h2><a id="preview-link" class="text-link" hidden>打开预览</a></header>
+          <div id="preview" class="preview-content" aria-live="polite" aria-label="Hugo 渲染结果"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
 </html>

@@ -1,0 +1,14 @@
+:root { color-scheme: light; background: #f8f4ea; color: #262015; font-family: Georgia, "Noto Serif CJK SC", serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header { border-bottom: 1px solid #d9cfbd; padding: 1rem max(1.25rem, calc((100% - 46rem) / 2)); }
+a { color: #6d3c23; text-underline-offset: .15em; }
+.site-header a { font-weight: bold; text-decoration: none; }
+main { max-width: 46rem; padding: clamp(2rem, 7vw, 5rem) 1.25rem; margin: auto; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 1.2rem; line-height: 1.12; }
+article { line-height: 1.75; overflow-wrap: anywhere; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #d9cfbd; padding: 1rem 0; }
+time { color: #685d4f; white-space: nowrap; }
+pre { overflow: auto; padding: 1rem; background: #efe7d6; }
+img { max-width: 100%; height: auto; }
