@@ -1,0 +1,11 @@
+acdev test: tests/hugo.e2e.ts
+bun test v1.4.5 (a7733435c)
+
+tests/hugo.e2e.ts:
+(pass) Hugo creates a themed site, auto-refreshes preview, and opens the build [9445.75ms]
+
+ 1 pass
+ 0 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [9.51s]
+acdev test: 1 test in 1 file: 1 passed, 0 failed

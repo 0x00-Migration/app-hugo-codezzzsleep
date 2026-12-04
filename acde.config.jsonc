@@ -4,9 +4,9 @@
   "id": "hugo",
   "label": "Hugo",
   "icon": "accessories-text-editor",
-  "entry": "index.html",
+  "entry": "/",
   "backend": {
     "entry": "server.ts",
-    "files": ["vendor/hugo", "themes"]
+    "files": ["vendor/hugo", "themes", "public/workbench.html"]
   }
 }

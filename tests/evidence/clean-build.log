@@ -1,0 +1,8 @@
+bun install v1.4.5 (a7733435c)
+
++ @acde/api@.acde-sdk
+
+1 package installed [3.00ms]
+ok: hugo-workbench, app (acde.config.jsonc)
+ok: linux (session, desktop, standalone): every required capability is there
+acdev: built app hugo into .acde (109 ms)

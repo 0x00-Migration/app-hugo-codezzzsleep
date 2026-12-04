@@ -1,0 +1,6 @@
+PASS both bundled themes, 12 concurrent article creates, 20 real Hugo preview refreshes
+PASS concurrent builds, static index/article, malformed and traversal paths
+PASS killed preview child is automatically replaced
+PASS six backend SIGKILL/restart cycles retain all 12 articles and the latest edit
+PASS interrupted output replacement recovers the previous published build
+PASS real ENOSPC preserves article and prior output, then save/build recover

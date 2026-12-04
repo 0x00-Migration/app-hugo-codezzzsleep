@@ -62,10 +62,13 @@ function startHugo(args: string[]) {
 
 async function runHugo(args: string[]) {
   const child = startHugo(args);
-  const [status, out, err] = await Promise.all([
-    child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),
-  ]);
-  if (status !== 0) throw new RequestError((err || out).trim() || 'Hugo 执行失败。', 500);
+  const timer = setTimeout(() => child.kill(), 60_000);
+  try {
+    const [status, out, err] = await Promise.all([
+      child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),
+    ]);
+    if (status !== 0) throw new RequestError((err || out).trim() || 'Hugo 执行失败。', 500);
+  } finally { clearTimeout(timer); }
 }
 
 async function jsonBody(request: Request): Promise<Record<string, unknown>> {
@@ -280,9 +283,11 @@ async function buildProject(root: string, site: string, id: string) {
   const parent = join(root, 'output');
   const output = join(parent, id);
   const temporary = join(parent, '.build-' + randomUUID());
-  const backup = temporary + '-previous';
+  const backup = join(parent, '.previous-' + id);
   const url = '/output/' + id + '/';
   await mkdir(parent, { recursive: true });
+  if (!existsSync(output) && existsSync(backup)) renameSync(backup, output);
+  if (existsSync(output)) await rm(backup, { recursive: true, force: true });
   try {
     await runHugo(['--source', site, '--themesDir', themes, '--destination', temporary, '--baseURL', origin + url]);
     const hasOutput = existsSync(output);
@@ -309,11 +314,16 @@ function buildOnce(root: string, site: string, id: string) {
 }
 
 async function serveOutput(root: string, id: string, path: string, method: string) {
-  const segments = path.split('/').slice(1).map(decodeURIComponent);
+  let segments: string[];
+  try { segments = path.split('/').slice(1).map(decodeURIComponent); }
+  catch { throw new RequestError('无效的文件路径。', 400); }
   if (segments.some((segment) => /[\\/\x00]/.test(segment) || segment === '..' || segment === '.')) {
     throw new RequestError('无效的文件路径。', 400);
   }
-  let file = join(root, 'output', id, ...segments);
+  const output = join(root, 'output', id);
+  const backup = join(root, 'output', '.previous-' + id);
+  if (!existsSync(output) && existsSync(backup)) renameSync(backup, output);
+  let file = join(output, ...segments);
   const info = await stat(file).catch((error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
   });
@@ -332,6 +342,10 @@ export default {
     const { method } = request;
     try {
       const root = await workspace;
+      if (pathname === '/' && (method === 'GET' || method === 'HEAD')) {
+        const page = Bun.file(join(import.meta.dir, 'public/workbench.html'));
+        return new Response(method === 'HEAD' ? null : page, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+      }
       if (pathname === '/api/projects') {
         if (method === 'GET') return Response.json({ projects: await listProjects(root) });
         if (method === 'POST') return Response.json(await createProject(root, await jsonBody(request)), { status: 201 });
@@ -364,6 +378,9 @@ export default {
     } catch (error) {
       if (error instanceof RequestError) return Response.json({ error: error.message }, { status: error.status });
       console.error(error);
+      if ((error as NodeJS.ErrnoException).code === 'ENOSPC') {
+        return Response.json({ error: '存储空间不足。请释放空间后重试。' }, { status: 507 });
+      }
       return Response.json({ error: '无法完成操作，请重试。' }, { status: 500 });
     }
   },

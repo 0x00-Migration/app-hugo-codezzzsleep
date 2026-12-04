@@ -123,16 +123,20 @@ async function selectProject(item) {
 
 async function selectPost(item) {
   post = item;
-  editor.value = item?.content || '';
-  dirty = false;
+  const draft = item ? localStorage.getItem(`hugo-draft-${item.id}`) : null;
+  editor.value = draft ?? item?.content ?? '';
+  dirty = Boolean(item && editor.value !== item.content);
   if (item) localStorage.setItem(`hugo-post-${project.id}`, item.id);
   draw();
   await refreshPreview();
+  if (dirty) message('恢复了未保存的内容，请点保存。');
 }
 
 function markEdited() {
   if (!post) return;
   dirty = editor.value !== post.content;
+  if (dirty) localStorage.setItem(`hugo-draft-${post.id}`, editor.value);
+  else localStorage.removeItem(`hugo-draft-${post.id}`);
   $('save').disabled = !dirty || Boolean(saving);
   if (dirty) message('有未保存的更改');
 }
@@ -149,6 +153,8 @@ function savePost() {
       posts = posts.map((item) => item.id === saved.id ? saved : item);
       post = saved;
       dirty = editor.value !== saved.content;
+      if (dirty) localStorage.setItem(`hugo-draft-${saved.id}`, editor.value);
+      else localStorage.removeItem(`hugo-draft-${saved.id}`);
       await refreshPreview();
       message(dirty ? '有未保存的更改' : '已保存');
       return true;

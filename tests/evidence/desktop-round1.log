@@ -1,0 +1,2 @@
+PASS site selection, article selection and saved Markdown survive complete reopen
+PASS Hugo f2106dc9: themed site, two saves and live renders, built article, open output, saved selections and draft recovery
