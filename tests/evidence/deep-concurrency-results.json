@@ -1,0 +1,11 @@
+{
+  "directory": "/tmp/star-hunter-deep-20261205/hugo-concurrency-final/hugo-concurrency-q59pwue_",
+  "concurrent_saves": 24,
+  "save_response_echoes_match": true,
+  "latest_concurrent_save_retained_after_sigkill": true,
+  "builds_while_reading": 10,
+  "published_file_reads": 1770,
+  "incomplete_or_failed_reads": [],
+  "latest_build_retained_after_sigkill": true,
+  "pass": true
+}
