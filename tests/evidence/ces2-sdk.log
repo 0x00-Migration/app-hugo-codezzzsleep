@@ -1,0 +1,6 @@
+bun install v1.4.5 (a7733435c)
+
++ @acde/api@.acde-sdk
+
+1 package installed [8.00ms]
+acdev: @acde/api is 1.2.3-ces.2 (file:./.acde-sdk, a copy of /root/dopame-apps/toolchain/acdev-ces2/versions/1.2.3-ces.2/lib/acde-api), installed with bun
