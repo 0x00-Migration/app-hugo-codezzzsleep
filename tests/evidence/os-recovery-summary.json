@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-07T14:52:55.519665+00:00",
+  "application": "hugo",
+  "candidate_runtime_sources": "4374167; publish d109c90 differs only in workflow and documentation",
+  "backend_sha256": "cc61c5bdd21066c258d2fff689134f8dd42392f207cfe295048fdcfee01ebd73",
+  "os_action_source": "os-candidate-actions-recovery-attempt2.log",
+  "os_action_source_sha256": "a489d1357a9631ce7adbaa7b521de0d7bd1cf3bdac08c733eb0350718eb30d79",
+  "os_action_result_lines": [
+    "PASS OS Hugo: AI site/article/build, real rendered HTML, complete reopen and human draft recovery",
+    "PASS full OS structured action workflow 5f12c7c2"
+  ],
+  "semantic_sources": [
+    {
+      "source": "semantic-recovery-hugo-ef79287b.jsonl",
+      "source_sha256": "296bfa70fe86b0b435e0c70af2321af1c021a4d6345d934bddb9c7597b86e455",
+      "published": "os-semantic-hugo-ef79287b.jsonl",
+      "records": 76,
+      "passes": 6,
+      "failures": [
+        "No named desktop launcher visible. Expose the app launcher and rerun; no CSS/eval fallback."
+      ]
+    },
+    {
+      "source": "semantic-recovery-hugo-ef79287b-reopen.jsonl",
+      "source_sha256": "356fce95cc17eea8de146764d1b393804463a869b91d1dd99cce798d9db84411",
+      "published": "os-semantic-hugo-ef79287b-reopen.jsonl",
+      "records": 23,
+      "passes": 3,
+      "failures": []
+    }
+  ],
+  "scope": "Only Hugo PASS summary and semantic events are published. No complete action log, account details, credentials or tokens are copied. Semantic events contain synthetic test data; inspect sidecar text is not included.",
+  "limitations": [
+    "Initial semantic script stopped after app close because no named launcher was expanded; follow-up exposed Applications by its named button, reopened Hugo and verified draft/article/site/theme retention.",
+    "Named semantic controls drove writes; read-only DOM evaluations checked results. This is not proof that the system Chief independently planned a natural-language task.",
+    "Public development image validation does not establish equivalence to the organizer frozen acceptance image or official grading."
+  ]
+}
