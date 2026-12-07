@@ -253,6 +253,25 @@ $('preview-link').addEventListener('click', (event) => {
   switchTo(() => location.assign($('preview-link').href));
 });
 
+window.addEventListener('dopame:hugo-changed', async ({ detail }) => {
+  const current = project;
+  try {
+    projects = (await api('/projects')).projects;
+    if (!project && !changing && projects.length) {
+      await selectProject(projects.find((item) => item.id === detail.site) || projects[0]);
+    } else if (current) {
+      const latest = await api(`/projects/${current.id}/posts`);
+      if (project?.id === current.id) posts = latest.posts;
+    }
+    // Refresh lists without replacing the editor or committing the user's draft.
+    draw();
+    if (detail.site === project?.id && detail.outputUrl) {
+      $('output-link').href = detail.outputUrl;
+      $('output-link').hidden = false;
+    }
+  } catch (error) { message(error.message, true); }
+});
+
 try {
   const result = await api('/projects');
   projects = result.projects;

@@ -14,7 +14,11 @@ const projectRoute = new RegExp('^/api/projects/(' + validId + ')/(posts|build)(
 const pageRoute = new RegExp('^/(preview|output)/(' + validId + ')(/.*)?$');
 const origin = 'http://acde.local';
 const tmpfs = 0x01021994;
-const workbenchLink = new HTMLRewriter().on('body', {
+const workbenchLink = new HTMLRewriter().on('head', {
+  element(head) {
+    head.append('<script type="module" src="/actions.js"></script>', { html: true });
+  },
+}).on('body', {
   element(body) {
     body.prepend('<nav aria-label="工作台"><a href="/">返回工作台</a></nav>', { html: true });
   },
@@ -173,7 +177,11 @@ async function writePost(site: string, post: Post, metadata: FrontMatter) {
 
 async function createPost(site: string, project: Project, body: Record<string, unknown>): Promise<Post> {
   const title = shortText(body.title, '文章标题', 160);
-  const post = { id: randomUUID(), title, content: '' };
+  const initialContent = body.content === undefined ? '' : body.content;
+  if (typeof initialContent !== 'string' || initialContent.length > 65536) {
+    throw new RequestError('Markdown 内容应为不超过 65536 个字符的文本。', 400);
+  }
+  const post = { id: randomUUID(), title, content: initialContent };
   const metadata = { title, date: new Date().toISOString(), draft: false as const, revision: randomUUID() };
   const staging = join(site, '.new-' + post.id);
   const draft = postPath(staging, post.id);
@@ -182,7 +190,7 @@ async function createPost(site: string, project: Project, body: Record<string, u
     const content = join(staging, 'content');
     await mkdir(content, { recursive: true });
     await runHugo(['new', 'content', contentFile, '--source', site, '--themesDir', themes, '--contentDir', content, '--noBuildLock']);
-    await writeFile(draft, JSON.stringify(metadata) + '\n\n');
+    await writeFile(draft, JSON.stringify(metadata) + '\n\n' + post.content);
     await rename(draft, postPath(site, post.id));
   } finally {
     await rm(staging, { recursive: true, force: true });

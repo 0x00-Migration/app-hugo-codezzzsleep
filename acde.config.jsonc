@@ -7,6 +7,204 @@
   "entry": "/",
   "backend": {
     "entry": "server.ts",
-    "files": ["vendor/hugo", "themes", "public/workbench.html"]
-  }
+    "files": [
+      "vendor/hugo",
+      "themes",
+      "public/workbench.html"
+    ]
+  },
+  "actions": [
+    {
+      "name": "list_sites",
+      "description": "List saved local Hugo sites and their references, names, and bundled themes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "site": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "theme": {
+                  "type": "string",
+                  "enum": [
+                    "paper",
+                    "journal"
+                  ]
+                }
+              },
+              "required": [
+                "site",
+                "name",
+                "theme"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sites"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "create_site",
+      "description": "Create a local Hugo site with a bundled paper or journal theme. Returns its site reference and preview path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "paper",
+              "journal"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "paper",
+              "journal"
+            ]
+          },
+          "previewUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "name",
+          "theme",
+          "previewUrl"
+        ],
+        "additionalProperties": false
+      },
+      "longRunning": true
+    },
+    {
+      "name": "create_article",
+      "description": "Create and save a new Markdown article in a Hugo site. The title and complete content are committed together, and its real Hugo preview is ready when the action returns. Existing articles are preserved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+            "description": "Site reference returned by list_sites or create_site"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 65536
+          }
+        },
+        "required": [
+          "site",
+          "title",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "article": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "previewUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "article",
+          "title",
+          "previewUrl"
+        ],
+        "additionalProperties": false
+      },
+      "longRunning": true
+    },
+    {
+      "name": "build_site",
+      "description": "Build the saved articles of a local site with the bundled Hugo executable. Returns the local static website path. Unsaved editor drafts remain unsaved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+            "description": "Site reference returned by list_sites or create_site"
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "outputUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "outputUrl"
+        ],
+        "additionalProperties": false
+      },
+      "longRunning": true
+    }
+  ]
 }
