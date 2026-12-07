@@ -14,7 +14,11 @@ const projectRoute = new RegExp('^/api/projects/(' + validId + ')/(posts|build)(
 const pageRoute = new RegExp('^/(preview|output)/(' + validId + ')(/.*)?$');
 const origin = 'http://acde.local';
 const tmpfs = 0x01021994;
-const workbenchLink = new HTMLRewriter().on('body', {
+const workbenchLink = new HTMLRewriter().on('head', {
+  element(head) {
+    head.append('<script type="module" src="/actions.js"></script>', { html: true });
+  },
+}).on('body', {
   element(body) {
     body.prepend('<nav aria-label="工作台"><a href="/">返回工作台</a></nav>', { html: true });
   },

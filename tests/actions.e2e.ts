@@ -35,4 +35,8 @@ test('AI creates a site and complete article, builds real HTML and preserves uns
   expect(rejected).toBe(400);
   const count = await app.evaluate<number>(`fetch('/api/projects/${site}/posts').then(r => r.json()).then(r => r.posts.length)`);
   expect(count).toBe(1);
+  await app.getByRole('link', { name: '打开构建结果', exact: true }).click();
+  await expect(app.getByRole('link', { name: '返回工作台', exact: true })).toBeVisible();
+  const fromOutput = await acde.action('hugo', 'list_sites', {});
+  expect('ok' in fromOutput && (fromOutput.output as { sites: { site: string }[] }).sites.some(row => row.site === site)).toBe(true);
 });
