@@ -51,3 +51,9 @@ GitHub CI 当前保留原有 acdev 1.2.3 配置检查和构建，尚未运行上
 桌面安装包从待提交源码单独重新构建，安装时替换完整包目录。安装后的后端文件 SHA-256 为 `c24e8a426993973f5e1f94e29e196c9fb29bafe4137e070d1ad1badd9f6a175f`，与构建产物一致。测试脚本等待界面控件可用，并通过单窗口应用标识访问页面，以适应启动期间变化的调试页面编号。
 
 以上日志覆盖所列场景，未将进程强杀测试表述为整机突然断电测试。
+
+## Real system Chief acceptance (2026-12-08)
+
+Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+
+The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected FreeGG gpt-6.1-sol via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.

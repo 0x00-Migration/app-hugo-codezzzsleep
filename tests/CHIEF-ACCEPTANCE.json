@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-12-07T22:32:06.559480+00:00",
+  "runtime_source_sha": "19ba971840884e9aa1979b44636ffbbf22161f0c",
+  "environment": {
+    "os": "public Dopame OS image 2026-12-05, TCG",
+    "sdk": "1.2.3-ces.2",
+    "guest_bun": "1.4.4",
+    "model": "gpt-6.1-sol",
+    "provider": "FreeGG, Responses protocol through a local adapter"
+  },
+  "natural_language_calls": {
+    "passed": true,
+    "evidence": {
+      "verified": true,
+      "job_id": "chief-freegg-hugo-calls-20261208-1",
+      "actual_calls": [
+        "apps/hugo/create_site",
+        "apps/hugo/create_article",
+        "apps/hugo/build_site"
+      ],
+      "calls": {
+        "create_site": {
+          "arguments": {
+            "name": "Freegg 调用验收 20261208 A",
+            "theme": "journal"
+          },
+          "output": {
+            "name": "Freegg 调用验收 20261208 A",
+            "previewUrl": "/preview/4ba68a3a-52f1-46aa-8df1-e3f567ef8185/",
+            "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185",
+            "theme": "journal"
+          }
+        },
+        "create_article": {
+          "arguments": {
+            "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185",
+            "title": "总管调用验收",
+            "content": "# Freegg 调用验收\n\nFREEGG_HUGO_CALLS_20261208_1\n\n这是总管通过真实应用功能保存的验收文章。"
+          },
+          "output": {
+            "article": "e0bb2289-d732-4e3a-8be3-1002b4f8ea14",
+            "previewUrl": "/preview/4ba68a3a-52f1-46aa-8df1-e3f567ef8185/posts/e0bb2289-d732-4e3a-8be3-1002b4f8ea14/",
+            "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185",
+            "title": "总管调用验收"
+          }
+        },
+        "build_site": {
+          "arguments": {
+            "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185"
+          },
+          "output": {
+            "outputUrl": "/output/4ba68a3a-52f1-46aa-8df1-e3f567ef8185/",
+            "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185"
+          }
+        }
+      },
+      "site": "4ba68a3a-52f1-46aa-8df1-e3f567ef8185",
+      "article": "e0bb2289-d732-4e3a-8be3-1002b4f8ea14",
+      "markdown_marker_present": true,
+      "actual_static_html": [
+        "output/4ba68a3a-52f1-46aa-8df1-e3f567ef8185/posts/e0bb2289-d732-4e3a-8be3-1002b4f8ea14/index.html"
+      ],
+      "protected_source_files_unchanged": 15
+    }
+  },
+  "autonomous_ui": {
+    "status": "failed_before_actions",
+    "summary": "自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。",
+    "actual_application_actions": 0,
+    "provider_errors": [
+      524,
+      401
+    ]
+  },
+  "official_grade": "unknown",
+  "official_score": "unknown",
+  "limitations": [
+    "Public image equivalence to the frozen official system is unknown.",
+    "Target-system cold-start stability remains unverified."
+  ]
+}
