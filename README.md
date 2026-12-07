@@ -20,6 +20,8 @@ acdev check --platform linux
 acdev build
 ```
 
+当前 GitHub CI 保留原有 acdev 1.2.3 配置检查和构建；本轮 CES2 构建及 E2E 已在本地通过。工作流升级的发布被 GitHub 拒绝，原因为当前凭据缺少 workflow scope；改动另存 `hugo-ces2-ci.patch`，待具备工作流发布权限后作为独立提交追加。
+
 ## 迁移改动
 
 - 工作台提供站点切换、主题选择、文章编辑、实时预览和静态构建。创建站点和文章时调用随包 CLI，预览来自实际的 `hugo server`，发布使用 `hugo build`。

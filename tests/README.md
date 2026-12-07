@@ -28,7 +28,7 @@ python3 tests/backend.py --full-disk
 python3 tests/concurrency.py --evidence-dir /tmp/hugo-concurrency-results
 ```
 
-使用六个线程同时保存同一文章的 24 个版本，核对每次响应返回的正文，再强杀并重启后端，检查最后读到的已确认版本。然后在十次真实 Hugo 构建期间持续读取已发布文章，检查 HTTP 状态和完整 HTML；再次强杀后核对最新正文与发布页面。结果和后端日志保存在指定目录。该脚本与磁盘故障脚本独立运行；GitHub Actions 使用赛事版 acdev 进行配置检查、构建和开发运行时 E2E。
+使用六个线程同时保存同一文章的 24 个版本，核对每次响应返回的正文，再强杀并重启后端，检查最后读到的已确认版本。然后在十次真实 Hugo 构建期间持续读取已发布文章，检查 HTTP 状态和完整 HTML；再次强杀后核对最新正文与发布页面。结果和后端日志保存在指定目录。该脚本与磁盘故障脚本独立运行；当前 GitHub Actions 保留原有 acdev 1.2.3 配置检查与打包，尚未包含本轮 CES2/E2E 工作流升级，原因和补丁见验证记录。
 
 ## 完整 Dopame 桌面
 
