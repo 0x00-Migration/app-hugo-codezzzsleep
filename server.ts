@@ -173,7 +173,11 @@ async function writePost(site: string, post: Post, metadata: FrontMatter) {
 
 async function createPost(site: string, project: Project, body: Record<string, unknown>): Promise<Post> {
   const title = shortText(body.title, '文章标题', 160);
-  const post = { id: randomUUID(), title, content: '' };
+  const initialContent = body.content === undefined ? '' : body.content;
+  if (typeof initialContent !== 'string' || initialContent.length > 65536) {
+    throw new RequestError('Markdown 内容应为不超过 65536 个字符的文本。', 400);
+  }
+  const post = { id: randomUUID(), title, content: initialContent };
   const metadata = { title, date: new Date().toISOString(), draft: false as const, revision: randomUUID() };
   const staging = join(site, '.new-' + post.id);
   const draft = postPath(staging, post.id);
@@ -182,7 +186,7 @@ async function createPost(site: string, project: Project, body: Record<string, u
     const content = join(staging, 'content');
     await mkdir(content, { recursive: true });
     await runHugo(['new', 'content', contentFile, '--source', site, '--themesDir', themes, '--contentDir', content, '--noBuildLock']);
-    await writeFile(draft, JSON.stringify(metadata) + '\n\n');
+    await writeFile(draft, JSON.stringify(metadata) + '\n\n' + post.content);
     await rename(draft, postPath(site, post.id));
   } finally {
     await rm(staging, { recursive: true, force: true });
