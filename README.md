@@ -78,3 +78,9 @@ acdev build
 ## 参赛指南与后续维护
 
 后续维护者与 Agent 请先读 [AGENTS.md](AGENTS.md)、[完整 Star Hunter 参赛指南](docs/Star-Hunter-Participation-Guide-2026-12-07.md)和[本项目验收清单](docs/CONTEST-CHECKLIST.md)。完整指南保留 2026-12-07 原文；当前证据与待验项以验收清单和验证记录核对，不能把历史建议或条件分数当作官方结论。
+
+## 真实总管验收记录
+
+2026-12-08：自然语言实际调用 create_site、create_article、build_site 已完成，返回与真实存储匹配。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+
+[逐项证据与环境](tests/CHIEF-ACCEPTANCE.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
