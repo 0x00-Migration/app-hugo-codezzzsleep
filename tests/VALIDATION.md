@@ -54,9 +54,9 @@ GitHub CI 当前保留原有 acdev 1.2.3 配置检查和构建，尚未运行上
 
 ## Real system Chief acceptance (2026-12-08)
 
-Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CURRENT-ACCEPTANCE-20261208.json](CURRENT-ACCEPTANCE-20261208.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 已退役服务 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
 
-The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected FreeGG gpt-6.1-sol via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.
+The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CURRENT-ACCEPTANCE-20261208.json](CURRENT-ACCEPTANCE-20261208.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected 已退役服务 已退役的历史模型 via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.
 
 ## Preview save label regression (2026-12-08, CES.7)
 
@@ -69,3 +69,7 @@ On main `af0082a`, with this small label change, CES.7 check/build and all three
 CURRENT-ACCEPTANCE-20261208.json records actual semantic site/theme selection, article first/second rounds, automatic preview, static build/open and 27 GUI calls for a complete-exit draft recovery. Journal was selected through the real combobox; the reopened workbench does not show its name, so disk theme verification is recorded separately. The preview-save label fix has CES.7 check/build and three passing developer E2E cases. Earlier Chief 524/401 and incomplete reopening tasks remain historical failures.
 
 A read-only audit found that the earlier GUI site switch autosaved a preexisting synthetic draft in another test site; that one file differs from the original hash and its current bytes are retained privately. The other 23 protected source files match. Full original-byte preservation is not claimed. The unsaved draft-recovery feature is one novelty candidate, with no official score awarded here.
+
+## Current model service cleanup (2026-12-08)
+
+Current real Chief tests use TokenRhythm / deepseek-v4.1-flash-1017. The retired service and local transport have been removed. Original provider-specific records are retained privately; historical descriptions here use neutral names and are not relabelled as current-model tests.
