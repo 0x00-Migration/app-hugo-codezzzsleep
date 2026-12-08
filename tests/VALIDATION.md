@@ -63,3 +63,9 @@ The runtime source SHA, exact actual model calls and outputs, persistence eviden
 A real Chief reopening task recovered an unsaved draft, then used the link labelled “打开预览”; that existing operation saved the draft. The link now says “保存并打开预览” while edits are pending and returns to “打开预览” after saving. This clarifies its existing write behavior. The independent “打开构建结果” link keeps the saved source unchanged.
 
 On main `af0082a`, with this small label change, CES.7 check/build and all three developer E2E cases passed. The regression checks both the accessible link names and actual persisted Markdown before/after static-output and preview navigation. Earlier fixture navigation failures remain in local logs; complete-exit draft recovery was verified separately through 27 real Chief GUI operations on the public 12/05 OS under TCG. These results do not claim an official score.
+
+## Current main and real Chief continuation (2026-12-08)
+
+CURRENT-ACCEPTANCE-20261208.json records actual semantic site/theme selection, article first/second rounds, automatic preview, static build/open and 27 GUI calls for a complete-exit draft recovery. Journal was selected through the real combobox; the reopened workbench does not show its name, so disk theme verification is recorded separately. The preview-save label fix has CES.7 check/build and three passing developer E2E cases. Earlier Chief 524/401 and incomplete reopening tasks remain historical failures.
+
+A read-only audit found that the earlier GUI site switch autosaved a preexisting synthetic draft in another test site; that one file differs from the original hash and its current bytes are retained privately. The other 23 protected source files match. Full original-byte preservation is not claimed. The unsaved draft-recovery feature is one novelty candidate, with no official score awarded here.
