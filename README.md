@@ -20,7 +20,7 @@ acdev check --platform linux
 acdev build
 ```
 
-当前 GitHub CI 已由[主办方适配 PR #4](https://github.com/0x00-Migration/app-hugo-codezzzsleep/pull/4)升级为 acdev 1.2.3-ces.7，执行配置检查、构建和产物上传，仍未运行 `acdev test`。本地 E2E、真实总管操作和托管 CI 的结果分别记录。早期因凭据权限不足未发布的 CES2/E2E 工作流补丁保留为历史证据。2026-12-08 最新官网安装入口已指向 CES.8；本仓库当前 main 和本轮证据仍明确绑定 CES.7，不把开发工具更新视为公开镜像原生系统更新。
+当前 GitHub CI 固定 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5，执行冻结依赖安装、配置检查、headless 开发 E2E、构建及产物上传。安装包排除测试诊断，失败时另存 E2E 诊断。开发 E2E 与真实总管、完整 OS 两轮和重开分别记录，托管测试不替代后两项。官网当前安装入口已更新到 CES.8，本次主线和证据仍明确绑定 CES.7。
 
 ## 迁移改动
 
