@@ -40,3 +40,41 @@ test('AI creates a site and complete article, builds real HTML and preserves uns
   const fromOutput = await acde.action('hugo', 'list_sites', {});
   expect('ok' in fromOutput && (fromOutput.output as { sites: { site: string }[] }).sites.some(row => row.site === site)).toBe(true);
 });
+
+test('preview announces saving while static output leaves saved source unchanged', async ({ app, acde }) => {
+  if (!app) throw new Error('Hugo did not open');
+  const siteName = `Preview semantics ${Date.now()}`;
+  const created = await acde.action('hugo', 'create_site', { name: siteName, theme: 'journal' });
+  if (!('ok' in created)) throw new Error('Could not create fixture site');
+  const site = (created.output as { site: string }).site;
+  await expect(app.getByRole('button', { name: siteName, exact: true })).toBeVisible();
+  await app.getByRole('button', { name: siteName, exact: true }).click();
+  const title = 'Preview save semantics';
+  const savedText = '# Saved preview source';
+  const draftText = '# Deliberately unsaved draft';
+  const written = await acde.action('hugo', 'create_article', { site, title, content: savedText });
+  if (!('ok' in written)) throw new Error('Could not create fixture article');
+  const article = (written.output as { article: string }).article;
+  await expect(app.getByRole('button', { name: title, exact: true })).toBeVisible();
+  await app.getByRole('button', { name: title, exact: true }).click();
+  const editor = app.getByRole('textbox', { name: 'Markdown 正文', exact: true });
+  await editor.fill(draftText);
+  await expect(app.getByRole('link', { name: '保存并打开预览', exact: true })).toBeVisible();
+  await expect(app.getByRole('link', { name: '打开预览', exact: true })).not.toBeVisible();
+  const built = await acde.action('hugo', 'build_site', { site });
+  if (!('ok' in built)) throw new Error('Could not build saved source');
+  await app.getByRole('link', { name: '打开构建结果', exact: true }).click();
+  await expect(app.getByRole('link', { name: '返回工作台', exact: true })).toBeVisible();
+  const stored = await app.evaluate<{ posts: { id: string; content: string }[] }>(`fetch('/api/projects/${site}/posts').then(r => r.json())`);
+  expect(stored.posts.find(row => row.id === article)?.content).toBe(savedText);
+  await app.getByRole('link', { name: '返回工作台', exact: true }).click();
+  await expect(editor).toBeVisible();
+  // The development fixture resets localStorage during full-page navigation.
+  // Cross-exit draft restoration is verified in the complete OS separately.
+  await editor.fill(draftText);
+  await expect(app.getByRole('link', { name: '保存并打开预览', exact: true })).toBeVisible();
+  await app.getByRole('link', { name: '保存并打开预览', exact: true }).click();
+  await expect(app.getByText('Deliberately unsaved draft', { exact: true })).toBeVisible();
+  const committed = await app.evaluate<{ posts: { id: string; content: string }[] }>(`fetch('/api/projects/${site}/posts').then(r => r.json())`);
+  expect(committed.posts.find(row => row.id === article)?.content).toBe(draftText);
+});
