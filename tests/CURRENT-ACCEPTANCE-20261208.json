@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "main_before_docs": "37d64e44796d64511ca693c59386b6b4bdfb5d39",
+  "current_sdk": "1.2.3-ces.7",
+  "runtime_candidate_for_preview_label": "63b86255ed3895fb992f9675d6c668d353fbd0c8",
+  "original_ui_environment": {
+    "image": "public20261205",
+    "accelerator": "TCG",
+    "earlier_sdk": "1.2.3-ces.2",
+    "later_provider": "TokenRhythm / deepseek-v4.1-flash-1017"
+  },
+  "real_chief_ui": {
+    "create_site_and_select_Journal_calls": 8,
+    "first_article_round_calls": 9,
+    "second_round_preview_build_open_calls": 14,
+    "full_exit_draft_restore_calls": 27,
+    "reopen_task": "chief-tokenrhythm-hugo-final-reopen-20261208-3",
+    "new_unsaved_draft_restored_in_editor": true,
+    "current_site_article_restored": true,
+    "Journal_on_reopened_ui": "not labelled; initial actual selection and disk journal verified"
+  },
+  "persistence_audit": {
+    "saved_two_rounds": true,
+    "new_draft_not_committed": true,
+    "theme_disk": "journal",
+    "unchanged_source_files_verified": 23,
+    "preexisting_fixture_changes": [
+      {
+        "relative": "projects/2d6c3250-7593-462c-92bd-ca178d286480/content/posts/daa9df86-0766-459f-940f-d9856f620d95.md",
+        "project": "语义验收站 ef79287b",
+        "before_sha256": "3dd8f23f9f9b7c0cbb7922e018c8f605248f5822467304d3063fca2b9f8ad76e",
+        "current_sha256": "c14a3f9ae9ceb677c3d315b378323de5ed038a7a202a77397b8e2a8f28b4342f",
+        "note": "Earlier GUI site switch autosaved the preexisting synthetic draft; current bytes preserved privately, original-byte equality not claimed"
+      }
+    ]
+  },
+  "preview_save_label_fix": {
+    "pr": 5,
+    "check_build": "passed",
+    "developer_e2e": "3 passed,0 failed",
+    "static_output_does_not_save_edits": true
+  },
+  "ci": {
+    "tool": "1.2.3-ces.7",
+    "automatic_e2e": false
+  },
+  "original_feature_candidates": [
+    "Unsaved draft recovery as one item; official novelty/score pending"
+  ],
+  "official_grade_score_ranking": "unknown"
+}

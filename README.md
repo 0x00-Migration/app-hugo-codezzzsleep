@@ -20,7 +20,7 @@ acdev check --platform linux
 acdev build
 ```
 
-当前 GitHub CI 保留原有 acdev 1.2.3 配置检查和构建；本轮 CES2 构建及 E2E 已在本地通过。工作流升级的发布被 GitHub 拒绝，原因为当前凭据缺少 workflow scope；改动另存 `hugo-ces2-ci.patch`，待具备工作流发布权限后作为独立提交追加。
+当前 GitHub CI 已由[主办方适配 PR #4](https://github.com/0x00-Migration/app-hugo-codezzzsleep/pull/4)升级为 acdev 1.2.3-ces.7，执行配置检查、构建和产物上传，仍未运行 `acdev test`。本地 E2E、真实总管操作和托管 CI 的结果分别记录。早期因凭据权限不足未发布的 CES2/E2E 工作流补丁保留为历史证据。2026-12-08 最新官网安装入口已指向 CES.8；本仓库当前 main 和本轮证据仍明确绑定 CES.7，不把开发工具更新视为公开镜像原生系统更新。
 
 ## 迁移改动
 
@@ -80,7 +80,13 @@ acdev build
 
 后续维护者与 Agent 请先读 [AGENTS.md](AGENTS.md)、[完整 Star Hunter 参赛指南](docs/Star-Hunter-Participation-Guide-2026-12-07.md)和[本项目验收清单](docs/CONTEST-CHECKLIST.md)。完整指南保留 2026-12-07 原文；当前证据与待验项以验收清单和验证记录核对，不能把历史建议或条件分数当作官方结论。
 
-## 真实总管验收记录
+## 当前补验与 CES.7 主线
+
+真实总管已实际完成建站并选择 Journal、同一文章两轮编辑保存、预览随保存自动刷新、真实构建和打开静态文章，并通过 27 次界面操作补齐全窗口退出、重开后站点/文章选择和新未保存草稿恢复。重开界面不显示主题名；Journal 的初始实际选择与磁盘配置已单独核对。早期模型服务 524/401 与重开任务误保存草稿的失败保留为历史。[预览入口名称修复 #5](https://github.com/0x00-Migration/app-hugo-codezzzsleep/pull/5)已合入，CES.7 check/build 和三项 E2E 通过；有未保存内容时入口明确显示“保存并打开预览”。[当前逐项记录](tests/CURRENT-ACCEPTANCE-20261208.json)保留准确环境和来源。
+
+数据核对还发现：早期 GUI 切换站点时，应用自动保存了另一份已有实验草稿；该实验条目的字节与测试前哈希不同，当前文件已私下留存。其余 23 个受保护文件匹配。本轮不能宣称全部旧文件逐字未变。未保存草稿恢复只作为一项原创功能候选，官方优秀、操作/调用加分及原创分均未知。
+
+## 早期真实总管验收记录（CES.2）
 
 2026-12-08：自然语言实际调用 create_site、create_article、build_site 已完成，返回与真实存储匹配。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
 

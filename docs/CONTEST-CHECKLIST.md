@@ -1,12 +1,12 @@
 # hugo：Star Hunter 验收清单
 
-更新：2026-12-08，北京时间。文档加入前的主线基准为 `a2f79792a1da8ef1821416bf45f7a8ce3630534e`。后续文档提交不改变运行实现；最终包必须再绑定准确 main SHA。
+更新：2026-12-08，北京时间。本次文档更新前的主线基准为 `37d64e44796d64511ca693c59386b6b4bdfb5d39`。后续文档提交不改变运行实现；最终包必须再绑定准确 main SHA。
 
 ## 完整资料与来源
 
 用户要求将[完整参赛指南](Star-Hunter-Participation-Guide-2026-12-07.md)落实到仓库，供后续 Agent 读取。此文件逐字保存 2026-12-07 原文，SHA-256：`ceffee92af9d02ecda0abd3b7380f6b9ad8137c0cd9318d349b5bffb9829df6d`。其中“当前状态”和建议日程属于历史快照；不要将旧的待办或条件分数覆盖本清单。
 
-官方当前来源：[选手指南](https://0x00.community/zh-CN/events/star-hunter/guide/)、[项目清单](https://0x00.community/zh-CN/events/star-hunter/projects/)、[赛事主页](https://0x00.community/zh-CN/events/star-hunter/)。截至本轮，指南指定 `acdev/SDK 1.2.3-ces.2`，提交只认 `main`，作品截止北京时间 2026-12-10 23:59:59；新一轮必须重新核对。
+官方当前来源：[选手指南](https://0x00.community/zh-CN/events/star-hunter/guide/)、[项目清单](https://0x00.community/zh-CN/events/star-hunter/projects/)、[赛事主页](https://0x00.community/zh-CN/events/star-hunter/)。2026-12-08 重新读取的官网指南安装入口为 CES.8；三个主办方适配 main/CI 当前仍为 `acdev/SDK 1.2.3-ces.7`，本轮结果明确记录 CES.7。开发工具版本、公开镜像原生运行时和正式冻结环境分别核对。提交只认 `main`，作品截止北京时间 2026-12-10 23:59:59。
 
 ## 按实际使用顺序验收
 
@@ -22,12 +22,18 @@
 - 已通过：开发两组 E2E 覆盖真实 CLI 预览/构建、结果页动作、参数边界和人工草稿保护。公开镜像候选通过同文章两轮语义编辑、预览、真实静态 HTML、全部窗口退出重开后的站点/文章/Journal 主题及未保存草稿恢复。
 - 可复核记录：[tests/VALIDATION.md](../tests/VALIDATION.md)。保留其环境、候选 SHA、标记和限制，不重复宣称旧版结果为新版。
 - 三应用均已从固定源码进行冻结依赖安装和干净 check/build；公开镜像候选与发布代码的运行文件已比对。文档更新后最终 main 与包的绑定在最终重建记录中刷新。
-- 托管 CI 仍用原有 `acdev 1.2.3` check/build；本地 CES2 / E2E 独立通过。GitHub 因当前 OAuth 缺少 `workflow` scope 拒绝 CES2 / E2E 工作流更新；该补丁独立保存，没有用托管基线成功冒充 CES2 / E2E。
+- 托管 CI 已由主办方 PR #4 更新为 CES.7 的配置检查、构建和产物上传，未执行 `acdev test`。本地 E2E 证据单独记录；早期 CES2/E2E 工作流发布被拒绝属于历史，不能覆盖当前状态。
+
+## 当前补验与 CES.7 主线
+
+真实总管已实际完成建站并选择 Journal、同一文章两轮编辑保存、预览随保存自动刷新、真实构建和打开静态文章，并通过 27 次界面操作补齐全窗口退出、重开后站点/文章选择和新未保存草稿恢复。重开界面不显示主题名；Journal 的初始实际选择与磁盘配置已单独核对。早期模型服务 524/401 与重开任务误保存草稿的失败保留为历史。[预览入口名称修复 #5](https://github.com/0x00-Migration/app-hugo-codezzzsleep/pull/5)已合入，CES.7 check/build 和三项 E2E 通过；有未保存内容时入口明确显示“保存并打开预览”。[当前逐项记录](../tests/CURRENT-ACCEPTANCE-20261208.json)保留准确环境和来源。
+
+数据核对还发现：早期 GUI 切换站点时，应用自动保存了另一份已有实验草稿；该实验条目的字节与测试前哈希不同，当前文件已私下留存。其余 23 个受保护文件匹配。本轮不能宣称全部旧文件逐字未变。未保存草稿恢复只作为一项原创功能候选，官方优秀、操作/调用加分及原创分均未知。
 
 ## 尚未通过或未知
 
 - 未保存草稿跨退出恢复只作为一项原创能力候选，不把提示、站点记忆和文章记忆拆分计分。早期只读自然语言 `list_sites` 请求返回总管系统错误，原失败保留；后续指定 FreeGG 后，实际 `list_sites` 与三核心调用已通过。
-- 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+- 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。早期自主界面请求曾因 HTTP 524/401 未执行操作；后续真实总管已按上节实际完成四条核心、两轮及退出恢复。原失败和环境保留，正式冻结环境与官方评定仍待验。
 - 公开 12/05 镜像与官方 12/04 冻结环境等价关系未知；TCG 启动等待不能直接判为源码 Bug，也不能声称目标机冷唤起稳定通过。
 - 官方优秀等级、+10 语义操作、+15 调用、原创功能分和排名均待官方判断。B 档基础 20 分同样以优秀为前提，当前没有已确认得分。
 
@@ -49,8 +55,8 @@ acdev test tests/hugo.e2e.ts
 acdev test tests/actions.e2e.ts
 ```
 
-## 2026-12-08 真实总管验收更新
+## 2026-12-08 早期真实总管验收（CES.2）
 
-真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](../tests/CHIEF-ACCEPTANCE.json)。早期自主界面请求曾因 HTTP 524/401 未执行操作；后续真实总管已按上节实际完成四条核心、两轮及退出恢复。原失败和环境保留，正式冻结环境与官方评定仍待验。
 
 使用公开 12/05 镜像、TCG、acdev/SDK 1.2.3-ces.2、客机 Bun 1.4.4；指定 FreeGG 的 gpt-6.1-sol，经本地 Responses 协议转换实际请求。图片是模型发起功能后，用户经正常文件选择器提供，未注入文件。Bridge 本身不重试 POST；OS SDK 的独立重试有单独记录。模型请求成功、应用调用成功、界面核心全通过和官方计分分别记录。官方优秀、分数及排名仍未知。
