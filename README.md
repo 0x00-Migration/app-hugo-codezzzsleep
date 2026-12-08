@@ -88,6 +88,10 @@ acdev build
 
 ## 早期真实总管验收记录（CES.2）
 
-2026-12-08：自然语言实际调用 create_site、create_article、build_site 已完成，返回与真实存储匹配。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
+2026-12-08：自然语言实际调用 create_site、create_article、build_site 已完成，返回与真实存储匹配。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 已退役服务 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
 
-[逐项证据与环境](tests/CHIEF-ACCEPTANCE.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
+[逐项证据与环境](tests/CURRENT-ACCEPTANCE-20261208.json)；[验收清单](docs/CONTEST-CHECKLIST.md)。正常图片选择需要用户参与；上述本地结果不代替正式环境与官方评分。
+
+## 当前总管模型配置
+
+当前总管开发验收只使用 DeepSeek（TokenRhythm，`deepseek-v4.1-flash-1017`）。旧模型服务和桥接入口已删除。旧提供者的原始验收文件移出参赛代码并私有保存；本文与验收清单仅展示中性历史说明，不将旧结果改称为 DeepSeek 新测试。[当前记录](tests/CURRENT-ACCEPTANCE-20261208.json)。
