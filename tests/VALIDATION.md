@@ -57,3 +57,9 @@ GitHub CI 当前保留原有 acdev 1.2.3 配置检查和构建，尚未运行上
 Current results supersede the earlier unverified natural-language items above. 真实总管已通过自然语言选择并调用 create_site、create_article、build_site，覆盖三条不同核心，返回与磁盘/数据库逐项匹配；见 [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json)。自主界面任务没有执行任何应用操作：首模型请求返回 HTTP 524，OS SDK 重试随后返回 FreeGG 上游 HTTP 401（订阅密钥或端点错误）。完整界面核心验收仍未完成。
 
 The runtime source SHA, exact actual model calls and outputs, persistence evidence and remaining limits are in [CHIEF-ACCEPTANCE.json](CHIEF-ACCEPTANCE.json). This was the public 2026-12-05 OS under TCG with SDK 1.2.3-ces.2, guest Bun 1.4.4 and the user-selected FreeGG gpt-6.1-sol via a local Responses adapter. User file selection is recorded separately. No official grade or score is claimed.
+
+## Preview save label regression (2026-12-08, CES.7)
+
+A real Chief reopening task recovered an unsaved draft, then used the link labelled “打开预览”; that existing operation saved the draft. The link now says “保存并打开预览” while edits are pending and returns to “打开预览” after saving. This clarifies its existing write behavior. The independent “打开构建结果” link keeps the saved source unchanged.
+
+On main `af0082a`, with this small label change, CES.7 check/build and all three developer E2E cases passed. The regression checks both the accessible link names and actual persisted Markdown before/after static-output and preview navigation. Earlier fixture navigation failures remain in local logs; complete-exit draft recovery was verified separately through 27 real Chief GUI operations on the public 12/05 OS under TCG. These results do not claim an official score.
