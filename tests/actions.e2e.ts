@@ -41,7 +41,7 @@ test('AI creates a site and complete article, builds real HTML and preserves uns
   expect('ok' in fromOutput && (fromOutput.output as { sites: { site: string }[] }).sites.some(row => row.site === site)).toBe(true);
 });
 
-test('preview announces saving while static output leaves saved source unchanged', async ({ app, acde }) => {
+test('preview and build announce saving while static output leaves saved source unchanged', async ({ app, acde }) => {
   if (!app) throw new Error('Hugo did not open');
   const siteName = `Preview semantics ${Date.now()}`;
   const created = await acde.action('hugo', 'create_site', { name: siteName, theme: 'journal' });
@@ -60,6 +60,7 @@ test('preview announces saving while static output leaves saved source unchanged
   const editor = app.getByRole('textbox', { name: 'Markdown 正文', exact: true });
   await editor.fill(draftText);
   await expect(app.getByRole('link', { name: '保存并打开预览', exact: true })).toBeVisible();
+  await expect(app.getByRole('button', { name: '保存并构建网站', exact: true })).toBeVisible();
   await expect(app.getByRole('link', { name: '打开预览', exact: true })).not.toBeVisible();
   const built = await acde.action('hugo', 'build_site', { site });
   if (!('ok' in built)) throw new Error('Could not build saved source');
@@ -77,4 +78,15 @@ test('preview announces saving while static output leaves saved source unchanged
   await expect(app.getByText('Deliberately unsaved draft', { exact: true })).toBeVisible();
   const committed = await app.evaluate<{ posts: { id: string; content: string }[] }>(`fetch('/api/projects/${site}/posts').then(r => r.json())`);
   expect(committed.posts.find(row => row.id === article)?.content).toBe(draftText);
+  await app.getByRole('link', { name: '返回工作台', exact: true }).click();
+  await expect(editor).toBeVisible();
+  const buildDraft = '# Saved by the build button';
+  await editor.fill(buildDraft);
+  await app.getByRole('button', { name: '保存并构建网站', exact: true }).click();
+  await expect(app.getByRole('button', { name: '构建网站', exact: true })).toBeVisible();
+  const builtSource = await app.evaluate<{ posts: { id: string; content: string }[] }>(`fetch('/api/projects/${site}/posts').then(r => r.json())`);
+  expect(builtSource.posts.find(row => row.id === article)?.content).toBe(buildDraft);
+  const output = await app.getByRole('link', { name: '打开构建结果', exact: true }).evaluate(element => element.getAttribute('href'));
+  const builtHtml = await app.evaluate<string>(`fetch(${JSON.stringify(output)} + 'posts/${article}/').then(r => r.text())`);
+  expect(builtHtml).toContain('Saved by the build button');
 });

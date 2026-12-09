@@ -1,0 +1,23 @@
+acdev test: 2 files, 2 at a time
+acdev test: tests/hugo.e2e.ts
+bun test v1.4.5 (a7733435c)
+
+tests/hugo.e2e.ts:
+(pass) Hugo creates a themed site, auto-refreshes preview, and opens the build [7370.81ms]
+
+ 1 pass
+ 0 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [7.43s]
+acdev test: tests/actions.e2e.ts
+bun test v1.4.5 (a7733435c)
+
+tests/actions.e2e.ts:
+(pass) AI creates a site and complete article, builds real HTML and preserves unsaved editor drafts [2803.18ms]
+(pass) preview and build announce saving while static output leaves saved source unchanged [11112.13ms]
+
+ 2 pass
+ 0 fail
+ 14 expect() calls
+Ran 2 tests across 1 file. [13.97s]
+acdev test: 3 tests in 2 files: 3 passed, 0 failed
