@@ -12,15 +12,18 @@
 
 将解包后的构建产物放到 `~/.local/share/acde/packages/hugo/`，让 `package.json`、`web/` 和 `backend/` 直接位于该目录下。设置了 `XDG_DATA_HOME` 的系统使用其中的 `acde/packages/hugo/`。从 Dopame 应用列表打开 **Hugo**。首次打开即可创建站点，无需下载主题或安装额外服务。[Dopame 包目录](https://docs.dopame.ai/zh/guide/install/)
 
-在 Linux x86_64 上，可以使用赛事版 acdev 1.2.3-ces.2 和 Bun 1.4.5 重新打包。
+在 Linux x86_64 上，使用本仓库固定的 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5 重新打包。
 
 ```sh
+curl -fsSL https://dl.0x00.community/ces/acdev/ces-7/install.sh | sh -s -- --version 1.2.3-ces.7 --no-modify-path
+export PATH="$HOME/.acdev/bin:$PATH"
+acdev --version
 bun install --frozen-lockfile
 acdev check --platform linux
 acdev build
 ```
 
-当前 GitHub CI 固定 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5，执行冻结依赖安装、配置检查、headless 开发 E2E、构建及产物上传。安装包排除测试诊断，失败时另存 E2E 诊断。开发 E2E 与真实总管、完整 OS 两轮和重开分别记录，托管测试不替代后两项。官网当前安装入口已更新到 CES.8，本次主线和证据仍明确绑定 CES.7。
+当前 GitHub CI 固定 acdev/SDK 1.2.3-ces.7 和 Bun 1.4.5，执行冻结依赖安装、配置检查、headless 开发 E2E、构建及产物上传。安装包排除测试诊断，失败时另存 E2E 诊断。开发 E2E 与真实总管、完整 OS 两轮和重开分别记录，托管测试不替代后两项。2026-12-09 核对的官网默认安装器为 CES.10；本仓库构建使用上面的 CES.7 专用入口和固定版本。历史验证保留各自原环境。
 
 ## 迁移改动
 
