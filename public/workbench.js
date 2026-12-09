@@ -43,7 +43,7 @@ function draw() {
   $('show-new-post').disabled = !project || changing;
   $('build').disabled = !project || changing;
   $('save').disabled = !post || !dirty || Boolean(saving);
-  updatePreviewLabel();
+  updateWriteLabels();
   editor.hidden = !post;
   editor.readOnly = changing;
   $('empty-post').hidden = Boolean(post);
@@ -53,8 +53,9 @@ function draw() {
   list($('posts'), posts, post?.id, selectPost, 'title');
 }
 
-function updatePreviewLabel() {
+function updateWriteLabels() {
   $('preview-link').textContent = dirty || saving ? '保存并打开预览' : '打开预览';
+  $('build').textContent = dirty || saving ? '保存并构建网站' : '构建网站';
 }
 
 function generatedPath(kind, site, article) {
@@ -143,7 +144,7 @@ function markEdited() {
   if (dirty) localStorage.setItem(`hugo-draft-${post.id}`, editor.value);
   else localStorage.removeItem(`hugo-draft-${post.id}`);
   $('save').disabled = !dirty || Boolean(saving);
-  updatePreviewLabel();
+  updateWriteLabels();
   if (dirty) message('有未保存的更改');
 }
 

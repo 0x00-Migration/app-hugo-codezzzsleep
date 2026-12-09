@@ -1,0 +1,24 @@
+acdev test: tests/actions.e2e.ts
+bun test v1.4.5 (a7733435c)
+
+tests/actions.e2e.ts:
+(pass) AI creates a site and complete article, builds real HTML and preserves unsaved editor drafts [6970.11ms]
+58 |   await expect(app.getByRole('button', { name: title, exact: true })).toBeVisible();
+59 |   await app.getByRole('button', { name: title, exact: true }).click();
+60 |   const editor = app.getByRole('textbox', { name: 'Markdown 正文', exact: true });
+61 |   await editor.fill(draftText);
+62 |   await expect(app.getByRole('link', { name: '保存并打开预览', exact: true })).toBeVisible();
+63 |   await expect(app.getByRole('button', { name: '保存并构建网站', exact: true })).toBeVisible();
+                                                                               ^
+AssertionError: expected window(app "hugo").getByRole("button", { name: "保存并构建网站", exact: true }) to be visible within 5000 ms; saw no element
+
+acdev test: saved error.txt, output.log, webs.txt, snapshot.txt, timeline.txt, console.txt, network.txt, screen.png, trace.txt in /root/dopame-apps/fixes/hugo-build-label/.acde/test-results/20261209T094940.788Z-run/tests-actions/preview-and-build-announce-saving-while-static-output-leaves-saved-source-unchan
+      at /root/dopame-apps/fixes/hugo-build-label/tests/actions.e2e.ts:63:75
+(fail) preview and build announce saving while static output leaves saved source unchanged [7519.73ms]
+
+ 1 pass
+ 1 fail
+ 10 expect() calls
+Ran 2 tests across 1 file. [14.55s]
+acdev test: 2 tests in 1 file: 1 passed, 1 failed; failed: tests/actions.e2e.ts
+  what the failing tests left: /root/dopame-apps/fixes/hugo-build-label/.acde/test-results/20261209T094940.788Z-run

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09",
+  "sdk": "1.2.3-ces.7",
+  "image": "public 2026-12-05, TCG; formal equivalence unknown",
+  "base_main": "ab11898",
+  "candidate_workbench_sha256": "3ffaf849985b735ab18f2da08ce6593be15e7ad3c1c9d66fee00910579877f15",
+  "headless_e2e": {
+    "passed": 3,
+    "failed": 0
+  },
+  "real_chief": {
+    "provider": "TokenRhythm",
+    "model": "deepseek-v4.1-flash-1017",
+    "calls": 34,
+    "model_responses": 35,
+    "final_reply": "present",
+    "both_write_names_observed": true,
+    "static_output_excludes_new_unsaved_draft": true,
+    "draft_retained_after_static_link_and_full_window_exit": true,
+    "original_protected_files_identical": 89,
+    "tool_errors": 2,
+    "earlier_task_misclicked_build_and_saved_draft": "failure retained"
+  },
+  "saved_article_sha256": "05f66f596242218d636c70597881008e8fa620c236f25af943ae60df572ccd66",
+  "saved_article_contains_r1_and_r2": true,
+  "saved_article_contains_new_draft": false,
+  "formal_grade_and_score": "unknown"
+}
